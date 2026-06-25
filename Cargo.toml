@@ -1,0 +1,23 @@
+[package]
+name = "termchrome"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Google Chrome recreated in the terminal, with pages rendered as ASCII"
+
+[dependencies]
+anyhow = "1.0.102"
+crossterm = "0.29.0"
+headless_chrome = "1.0.22"
+image = "0.25.10"
+ratatui = "0.30.2"
+# Default build is self-contained (pure-Rust truecolor half-blocks, no system deps).
+# Opt into the `chafa` feature for richer rendering — requires libchafa (`brew install chafa`).
+ratatui-image = { version = "11.0.5", default-features = false, features = ["crossterm", "image-defaults"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+url = "2.5.8"
+
+[features]
+# Use libchafa for higher-fidelity rendering (and the symbol/ASCII-art look). Needs `brew install chafa`.
+chafa = ["ratatui-image/chafa-dyn"]
